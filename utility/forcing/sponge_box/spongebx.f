@@ -269,15 +269,15 @@
 
                   do jl=1,ntot
                      rtmp = lcoord(jl)
-                     if(rtmp.le.xxmin_c) then ! constant; xmin
+                     if(rtmp.lt.xxmin_c) then ! constant; xmin
                         rtmp=spng_str
                      elseif(rtmp.lt.xxmin) then ! fall; xmin
-                        arg = (xxmin-rtmp)/(spng_wl(il)-spng_dl(il))
+                        arg = (xxmin-rtmp)/(spng_dl(il))
                         rtmp = spng_str*math_stepf(arg)
                      elseif (rtmp.le.xxmax) then ! zero
                         rtmp = 0.0
                      elseif (rtmp.lt.xxmax_c) then ! rise
-                        arg = (rtmp-xxmax)/(spng_wr(il)-spng_dr(il))
+                        arg = (rtmp-xxmax)/(spng_dr(il))
                         rtmp = spng_str*math_stepf(arg)
                      else    ! constant
                         rtmp = spng_str
